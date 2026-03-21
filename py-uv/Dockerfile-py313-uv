@@ -1,0 +1,13 @@
+FROM python:3.13.9-slim
+
+# install tools
+RUN apt-get update
+RUN apt-get install git -y
+RUN apt-get install gcc -y
+RUN apt-get install curl -y
+
+RUN git config --global credential.helper store
+
+# install uv
+RUN curl -LsSf https://astral.sh/uv/0.9.5/install.sh | sh
+
