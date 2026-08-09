@@ -39,8 +39,13 @@ ENV HOME=/home/ubuntu
 WORKDIR /home/ubuntu
 
 # Install Opencode
-RUN curl -fsSL https://opencode.ai/install | bash --version 1.18.15
-ENV PATH="/home/ubuntu/.local/bin:${PATH}"
+RUN curl -fsSL https://opencode.ai/install | bash -s -- --version 1.18.15
+USER root
+RUN cp /home/ubuntu/.opencode/bin/opencode /usr/local/bin/opencode && \
+    mkdir -p /home/ubuntu/.local/share/opencode && \
+    chown -R ubuntu:ubuntu /home/ubuntu/.local /home/ubuntu/.opencode
+USER ubuntu
+ENV PATH="/home/ubuntu/.opencode/bin:/home/ubuntu/.local/bin:${PATH}"
 
 ENTRYPOINT ["/bin/bash"]
 CMD ["-c", "sleep infinity"]

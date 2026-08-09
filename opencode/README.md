@@ -1,5 +1,8 @@
 # Opencode
 
 ```bash
-docker build -t phil997/opencode:dev .
+DOCKER_BUILDKIT=1 docker build \
+  --progress=plain \
+  -t phil997/opencode:0.0.3 \
+  .
 ```
