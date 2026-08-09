@@ -1,0 +1,46 @@
+# Base Image
+FROM ubuntu:24.04
+
+# Install dependencies
+RUN apt-get update
+RUN apt-get install -y \
+        sudo \
+        curl \
+        iputils-ping \
+        curl \
+        tcpdump \
+        iproute2 \
+        traceroute \
+        dnsutils \
+        wget \
+        speedtest-cli \
+        fping \
+        iperf3 \
+        btop \
+        nano \
+        build-essential \
+        pkg-config \
+        libssl-dev \
+        git \
+        unzip \
+        xdg-utils \
+        bash-completion
+RUN apt-get autoremove -y
+
+# install uv
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+# create/update ubuntu user with 1000:1000
+RUN groupadd -f -g 1000 ubuntu && \
+    id -u ubuntu >/dev/null 2>&1 || useradd -m -u 1000 -g 1000 ubuntu -s /bin/bash ubuntu && \
+    echo "ubuntu ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+USER ubuntu
+ENV HOME=/home/ubuntu
+WORKDIR /home/ubuntu
+
+# Install Opencode
+RUN curl -fsSL https://opencode.ai/install | bash --version 1.18.15
+ENV PATH="/home/ubuntu/.local/bin:${PATH}"
+
+ENTRYPOINT ["/bin/bash"]
+CMD ["-c", "sleep infinity"]
