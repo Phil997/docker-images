@@ -47,5 +47,13 @@ RUN cp /home/ubuntu/.opencode/bin/opencode /usr/local/bin/opencode && \
 USER ubuntu
 ENV PATH="/home/ubuntu/.opencode/bin:/home/ubuntu/.local/bin:${PATH}"
 
+# Pre-create mount parent dirs as ubuntu, otherwise Docker creates them as root
+RUN mkdir -p /home/ubuntu/.config/opencode \
+             /home/ubuntu/.local/share/uv \
+             /home/ubuntu/.local/state \
+             /home/ubuntu/repos \
+             /home/ubuntu/.cache/opencode \
+             /home/ubuntu/.cache/uv
+
 ENTRYPOINT ["/bin/bash"]
 CMD ["-c", "sleep infinity"]
