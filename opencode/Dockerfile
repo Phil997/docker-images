@@ -39,7 +39,7 @@ ENV HOME=/home/ubuntu
 WORKDIR /home/ubuntu
 
 # Install Opencode
-RUN curl -fsSL https://opencode.ai/install | bash -s -- --version 2.2.6
+RUN curl -fsSL https://opencode.ai/install | bash -s -- --version 2.6.7
 USER root
 RUN cp /home/ubuntu/.opencode/bin/opencode /usr/local/bin/opencode && \
     mkdir -p /home/ubuntu/.local/share/opencode && \
